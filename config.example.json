@@ -1,0 +1,7 @@
+{
+  "instanceUrl": "https://SUA-ORG.my.salesforce.com",
+  "alias": "minhaorg",
+  "maxAgeHours": 12,
+  "workers": 4,
+  "browser": "auto"
+}
