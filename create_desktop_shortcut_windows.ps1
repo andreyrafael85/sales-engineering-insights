@@ -18,7 +18,7 @@ $script = Join-Path $here 'sei_desktop.py'
 if (-not (Test-Path $script)) { Write-Host '  ERRO sei_desktop.py nao esta nesta pasta.' -ForegroundColor Red; Read-Host 'Enter para sair'; exit 1 }
 
 # nome conforme a edicao presente na pasta
-$name = if (Test-Path (Join-Path $here 'brazil_se_insights.html')) { 'Brazil Sales Engineering Insights' } else { 'Sales Engineering Insights' }
+$name = 'Sales Engineering Insights'
 $desktop = [Environment]::GetFolderPath('Desktop')
 $lnkPath = Join-Path $desktop ($name + '.lnk')
 
@@ -28,8 +28,8 @@ $lnk.TargetPath = $py
 if ($py -like '*\py.exe') { $lnk.Arguments = '-3 "' + $script + '"' } else { $lnk.Arguments = '"' + $script + '"' }
 $lnk.WorkingDirectory = $here
 $lnk.Description = 'Abre o painel em janela propria e atualiza os dados'
-$edge = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-if (Test-Path $edge) { $lnk.IconLocation = $edge + ',0' }
+$ico = Join-Path $here 'icon.ico'
+if (Test-Path $ico) { $lnk.IconLocation = $ico }
 $lnk.Save()
 
 Write-Host ''

@@ -36,15 +36,18 @@ Salesforce ──(Salesforce CLI, seu SSO)──▶ script local ──▶ paine
 
 ## O que o painel mostra
 
-Há duas edições do painel, ambas atendidas por este instalador:
+O painel (`se_insights.html`) mostra **a sua carteira**, em qualquer região, em seis guias:
 
-| Edição | Para quem | Guias |
-|---|---|---|
-| **Individual** (`se_insights.html`) | qualquer SE, em qualquer região: mostra só a sua carteira | Hoje, Insights, Visão executiva, Oportunidades, POCs, Atividades |
-| **Time** (`brazil_se_insights.html`) | liderança e time de uma região | as 6 acima, mais Visão de Contas (AEs), Time SE, Qualidade de dados, Momentum e Auditoria |
+| Guia | O que traz |
+|---|---|
+| **Hoje** | o que precisa de você agora, por risco e valor |
+| **Insights** | pendências com a ação sugerida para cada uma |
+| **Visão executiva** | tamanho do seu pipeline, cobertura técnica e efeito das POCs |
+| **Oportunidades** | saúde, tempo em estágio e cobertura técnica por deal |
+| **POCs** | prazos, entregáveis e estado da tenant |
+| **Atividades** | o que você registrou, quando e se está ligado a uma oportunidade |
 
-A edição individual está em **inglês, português e espanhol**; a do time, em português e inglês.
-As duas seguem o tema **claro ou escuro** do seu navegador.
+Está em **inglês, português e espanhol** e segue o tema **claro ou escuro** do navegador.
 
 **O que entra na sua carteira:** oportunidades abertas em que você está no Opportunity Team ou
 é Lead, 2º ou 3º SE de uma POC; as suas POCs; os seus eventos; e as vendas fechadas no ano
@@ -154,7 +157,7 @@ Supondo o Python e o Salesforce CLI já instalados:
 
 | Sistema | Como | Resultado |
 |---|---|---|
-| **Windows** | dois cliques em `create_desktop_shortcut_windows.bat` | atalho na Área de Trabalho |
+| **Windows** | dois cliques em `create_desktop_shortcut_windows.bat` | atalho com ícone próprio na Área de Trabalho |
 | **macOS** | dois cliques em `create_desktop_app_macos.command` | um `.app` em `~/Applications`, pronto para Launchpad e Dock |
 | **Linux** | veja [DESKTOP_APP.md](DESKTOP_APP.md) | entrada `.desktop` no menu |
 
@@ -186,7 +189,7 @@ você fecha a janela.
 | `--browser edge` | escolhe o navegador: `chrome`, `edge`, `chromium`, `default` |
 
 Opções a mais são repassadas ao script de atualização do kit, por exemplo `--workers 6`,
-`--check` ou `--login`. Funciona com as duas edições do painel: ele detecta qual está na pasta.
+`--check` ou `--login`.
 
 Detalhes e atalhos na área de trabalho: [DESKTOP_APP.md](DESKTOP_APP.md).
 
@@ -224,7 +227,7 @@ seu nome como autor da atualização. Estes scripts não gravam nenhum token: a 
 armazenamento do próprio Salesforce CLI, na sua máquina.
 
 Compartilhe o HTML gerado apenas com quem pode ver essas informações e **nunca** envie as
-pastas de dados brutos (`sei_raw/`, `bsei_raw/`) nem publique o painel em lugar algum.
+pastas de dados brutos (`sei_raw/`) nem publique o painel em lugar algum.
 
 ---
 

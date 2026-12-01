@@ -36,15 +36,19 @@ Salesforce ──(Salesforce CLI, your SSO)──▶ local script ──▶ HTML
 
 ## What the dashboard shows
 
-Two editions, both served by this installer:
+The dashboard (`se_insights.html`) shows **your own book**, in any region, across six tabs:
 
-| Edition | For whom | Tabs |
-|---|---|---|
-| **Individual** (`se_insights.html`) | any SE, any region: your own book only | Today, Insights, Executive view, Opportunities, POCs, Activity |
-| **Team** (`brazil_se_insights.html`) | a region's team and its leadership | the 6 above plus Accounts (AEs), SE team, Data quality, Momentum and Audit |
+| Tab | What you get |
+|---|---|
+| **Today** | what needs you now, ranked by risk and value |
+| **Insights** | open items with the suggested action for each |
+| **Executive view** | size of your pipeline, technical coverage and the effect of POCs |
+| **Opportunities** | health, stage ageing and technical coverage per deal |
+| **POCs** | deadlines, deliverables and tenant state |
+| **Activity** | what you logged, when, and whether it is linked to an opportunity |
 
-The individual edition is in **English, Portuguese and Spanish**; the team one in Portuguese and
-English. Both follow your browser's **light or dark** theme.
+It is available in **English, Portuguese and Spanish**, and follows your browser's **light or
+dark** theme.
 
 **What counts as your book:** open opportunities where you are on the Opportunity Team or are
 Lead, 2nd or 3rd SE of a POC; your POCs; your events; and deals closed this fiscal year that you
@@ -147,7 +151,7 @@ and nothing keeps running after you close the window.
 | `--no-server` | open the file directly; the button then shows instructions instead |
 
 Extra options are forwarded to the kit's refresh script, for example `--workers 6`, `--check`
-or `--login`. It detects which edition is in the folder.
+or `--login`.
 
 More in [DESKTOP_APP.md](DESKTOP_APP.md).
 
@@ -159,7 +163,7 @@ Assuming Python and the Salesforce CLI are already installed:
 
 | System | How | Result |
 |---|---|---|
-| **Windows** | double-click `create_desktop_shortcut_windows.bat` | a shortcut named after the edition on your Desktop |
+| **Windows** | double-click `create_desktop_shortcut_windows.bat` | a shortcut with its own icon on your Desktop |
 | **macOS** | double-click `create_desktop_app_macos.command` | a real `.app` in `~/Applications`, ready for Launchpad and the Dock |
 | **Linux** | see [DESKTOP_APP.md](DESKTOP_APP.md) | a `.desktop` entry in the menu |
 
@@ -200,7 +204,7 @@ your name as the person who refreshed it. These scripts store no token: the sess
 Salesforce CLI's own storage on your machine.
 
 Share the generated HTML only with people allowed to see that information, and **never** share
-the raw data folders (`sei_raw/`, `bsei_raw/`) or publish the dashboard anywhere.
+the raw data folders (`sei_raw/`) or publish the dashboard anywhere.
 
 ---
 
@@ -216,6 +220,7 @@ the raw data folders (`sei_raw/`, `bsei_raw/`) or publish the dashboard anywhere
 | `SEI_Desktop.bat` / `.command` / `.sh` | app launchers per system |
 | `create_desktop_shortcut_windows.bat` + `.ps1` | Desktop shortcut on Windows |
 | `create_desktop_app_macos.command` | `.app` bundle on macOS |
+| `icon.ico`, `icon.icns`, `icon.png` | the app icon per platform |
 | `config.example.json` | template for `config.json` (never committed) |
 | `INSTALL.md`, `DESKTOP_APP.md` | detailed guides |
 | `README.pt-BR.md`, `WINDOWS_TEST.pt-BR.md` | Portuguese versions |

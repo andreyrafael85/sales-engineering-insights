@@ -11,7 +11,7 @@ nada roda em segundo plano. É para testar na máquina do SE.
 
 ## Como funciona
 
-1. Encontra o painel na pasta (`se_insights.html` ou `brazil_se_insights.html`).
+1. Encontra o painel na pasta (`se_insights.html`).
 2. Lê a data da última extração que está dentro do próprio arquivo.
 3. Se passou do limite (12 horas por padrão), chama o script de atualização do kit.
 4. Abre o painel com `--app=`, que é o modo aplicativo do Chromium, com perfil próprio

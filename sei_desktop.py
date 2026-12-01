@@ -28,13 +28,13 @@ try:
 except Exception:
     pass
 
-VERSION = '1.1.4'
+VERSION = '1.1.5'
 HERE = os.path.dirname(os.path.abspath(__file__))
 WIN, MAC = sys.platform.startswith('win'), sys.platform == 'darwin'
+NOWIN = {'creationflags': 0x08000000} if WIN else {}   # CREATE_NO_WINDOW: filhos sem console
 
 KITS = [
     ('se_insights.html', 'SEI_Lite_version.py', 'Sales Engineering Insights'),
-    ('brazil_se_insights.html', 'bsei_refresh.py', 'Brazil Sales Engineering Insights'),
 ]
 
 CHROMIUM = {
@@ -107,8 +107,7 @@ def find_kit():
         if os.path.exists(p):
             s = os.path.join(HERE, script)
             return p, (s if os.path.exists(s) else None), title
-    fail('Dashboard not found in this folder. Keep this file next to se_insights.html '
-         'or brazil_se_insights.html.')
+    fail('Dashboard (se_insights.html) not found in this folder. Keep this file next to it.')
 
 
 def find_browser(choice):
@@ -164,7 +163,7 @@ class Job:
         try:
             p = subprocess.Popen([sys.executable, self.script, '--no-open'] + list(self.extra),
                                  cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                 text=True, encoding='utf-8', errors='replace', bufsize=1)
+                                 text=True, encoding='utf-8', errors='replace', bufsize=1, **NOWIN)
             for line in p.stdout:
                 line = line.rstrip()
                 if line:
@@ -238,6 +237,10 @@ def serve(page, job, token):
                 return
             self._json({'error': 'not found'}, 404)
 
+        def handle_one_request(self):
+            self.server.last_seen = time.time()
+            return super().handle_one_request()
+
         def log_message(self, *a):
             pass
 
@@ -246,6 +249,7 @@ def serve(page, job, token):
         daemon_threads = True
 
     srv = S(('127.0.0.1', 0), H)
+    srv.last_seen = time.time()
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, srv.server_address[1]
 
@@ -258,8 +262,11 @@ def open_window(url, browser, title):
     profile = os.path.join(HERE, '.sei_app_profile')
     args = [browser, f'--app={url}', f'--user-data-dir={profile}', '--window-size=1440,920',
             '--no-first-run', '--no-default-browser-check', f'--class={title.replace(" ", "")}']
+    ico = os.path.join(HERE, 'icon.png')
+    if os.path.exists(ico):
+        args.append(f'--app-icon={ico}')
     try:
-        p = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        p = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **NOWIN)
         ok(f'{title} is open in its own window.')
         return p
     except Exception as e:
@@ -309,14 +316,24 @@ def main():
     ok(f'Local server on 127.0.0.1:{port} (this machine only).')
     info('The "Refresh data" button in the dashboard now refreshes for real.')
     info(f'If the window does not open, paste this into a browser: {url}')
-    proc = open_window(url, find_browser(a.browser), title)
-    print('\nKeep this window open while you use the app. Press Ctrl+C to close.\n')
+    # confirma que o servidor responde antes de abrir a janela
+    for _ in range(40):
+        try:
+            with socket.create_connection(('127.0.0.1', port), 0.25):
+                break
+        except OSError:
+            time.sleep(0.1)
+
+    open_window(url, find_browser(a.browser), title)
+    print('\nKeep this window open while you use the app. Press Ctrl+C to close it.\n')
+    # O navegador costuma devolver o processo na hora (a janela fica numa instância já aberta),
+    # então o servidor segue de pé enquanto a página usá-lo; encerra após 2h sem nenhuma chamada.
     try:
-        if proc is not None:
-            proc.wait()
-        else:
-            while True:
-                time.sleep(1)
+        while True:
+            time.sleep(5)
+            if time.time() - srv.last_seen > 7200:
+                info('Two hours without use: closing the local server.')
+                break
     except KeyboardInterrupt:
         pass
     finally:

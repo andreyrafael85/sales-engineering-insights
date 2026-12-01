@@ -12,7 +12,10 @@ salesforce_access_report.txt
 relatorio_acesso_salesforce.txt
 *.log
 
-# ---- Kit interno (distribuído fora do GitHub) ----
+# ---- Kit interno e edição do time: nunca neste repositório ----
+brazil_se_insights*
+BSEI*
+bsei_*
 SEI_Lite_version*.zip
 bsei_local_kit.zip
 SEI_Lite_version*.py

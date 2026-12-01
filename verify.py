@@ -66,10 +66,9 @@ def main():
             print(f'{ko}Não foi possível conferir o login')
             problems.append('login')
 
-    kit = any(os.path.exists(os.path.join(ROOT, f)) for f in
-              ('se_insights.html', 'brazil_se_insights.html'))
+    kit = os.path.exists(os.path.join(ROOT, 'se_insights.html'))
     print((ok_ + 'Painel encontrado na pasta') if kit else
-          (ko + 'Painel não encontrado: copie o kit interno para esta pasta'))
+          (ko + 'Painel (se_insights.html) não encontrado: copie o kit interno para esta pasta'))
     if not kit:
         problems.append('kit')
 

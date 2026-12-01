@@ -51,9 +51,9 @@ py -3 verify.py
 Descompacte o zip do time dentro de `Documentos\SEI`. Depois dele, a pasta terá também:
 
 ```
-se_insights.html              (ou brazil_se_insights.html)
-SEI_Lite_version.py           (ou bsei_refresh.py)
-SEI_Lite_version_build.py     (ou bsei_build.py)
+se_insights.html
+SEI_Lite_version.py
+SEI_Lite_version_build.py
 ```
 
 Rode `py -3 verify.py` de novo: a saída deve terminar em **"Tudo pronto"**.
