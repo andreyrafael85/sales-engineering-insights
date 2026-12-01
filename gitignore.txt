@@ -1,0 +1,37 @@
+# ---- Dados do Salesforce: NUNCA versionar ----
+*.html
+!docs/*.html
+sei_raw/
+bsei_raw/
+history/
+historico/
+*.json
+!config.example.json
+!package.json
+salesforce_access_report.txt
+relatorio_acesso_salesforce.txt
+*.log
+
+# ---- Kit interno (distribuído fora do GitHub) ----
+SEI_Lite_version*.zip
+bsei_local_kit.zip
+SEI_Lite_version*.py
+SEI_Lite_version*.ps1
+bsei_refresh.py
+bsei_build.py
+bsei_playbook.md
+
+# ---- Credenciais e sessões ----
+.sf/
+.sfdx/
+config.json
+*.key
+*.pem
+.env
+.sei_app_profile/
+
+# ---- Sistema ----
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

@@ -1,85 +1,84 @@
 # Sales Engineering Insights
 
-**Painel local para Solutions Engineers.** Transforma os seus dados do Salesforce em uma visão
-pronta para agir: oportunidades, POCs, atividades e as vendas em que você participou — num
-único arquivo HTML que abre no navegador ou numa janela própria, como um aplicativo.
+***English** · [Português (Brasil)](README.pt-BR.md)*
 
-Tudo roda na **sua máquina**, com o **seu login SSO**. Não há servidor, não há banco de dados,
-nada é publicado e nenhum dado sai do seu computador.
+**A local dashboard for Solutions Engineers.** It turns your Salesforce data into a view you can
+act on — opportunities, POCs, activities and the deals you took part in — in a single HTML file
+that opens in your browser or in its own window, like an application.
+
+Everything runs on **your machine**, with **your SSO login**. No server, no database, nothing is
+published and no data leaves your computer.
 
 ```
-Salesforce ──(Salesforce CLI, seu SSO)──▶ script local ──▶ painel HTML ──▶ navegador ou app
+Salesforce ──(Salesforce CLI, your SSO)──▶ local script ──▶ HTML dashboard ──▶ browser or app
 ```
 
-> ### Este repositório é só a instalação
-> As consultas, as regras de negócio e os dados ficam no **kit interno**, distribuído pelos
-> canais da empresa. Aqui não há SOQL, nome de campo, dado, captura de tela nem credencial.
-> Veja [SECURITY.md](SECURITY.md).
+> ### This repository is the installation only
+> Queries, business rules and data live in the **internal kit**, distributed through company
+> channels. There is no SOQL, field name, data, screenshot or credential here.
+> See [SECURITY.md](SECURITY.md).
 
 ---
 
-## Índice
+## Contents
 
-- [O que o painel mostra](#o-que-o-painel-mostra)
-- [Pré-requisitos](#pré-requisitos)
-- [Instalação em 4 passos](#instalação-em-4-passos)
-- [Começo rápido no Windows](#começo-rápido-no-windows)
-- [Abrindo como app de desktop](#abrindo-como-app-de-desktop)
-- [Atualizando](#atualizando)
-- [Problemas comuns](#problemas-comuns)
-- [Privacidade](#privacidade)
-- [Arquivos deste repositório](#arquivos-deste-repositório)
+- [What the dashboard shows](#what-the-dashboard-shows)
+- [Prerequisites](#prerequisites)
+- [Install in 4 steps](#install-in-4-steps)
+- [Desktop app](#desktop-app)
+- [Put it on your desktop](#put-it-on-your-desktop)
+- [Updating](#updating)
+- [Troubleshooting](#troubleshooting)
+- [Privacy](#privacy)
+- [Files in this repository](#files-in-this-repository)
 
 ---
 
-## O que o painel mostra
+## What the dashboard shows
 
-Há duas edições do painel, ambas atendidas por este instalador:
+Two editions, both served by this installer:
 
-| Edição | Para quem | Guias |
+| Edition | For whom | Tabs |
 |---|---|---|
-| **Individual** (`se_insights.html`) | qualquer SE, em qualquer região: mostra só a sua carteira | Hoje, Insights, Visão executiva, Oportunidades, POCs, Atividades |
-| **Time** (`brazil_se_insights.html`) | liderança e time de uma região | as 6 acima, mais Visão de Contas (AEs), Time SE, Qualidade de dados, Momentum e Auditoria |
+| **Individual** (`se_insights.html`) | any SE, any region: your own book only | Today, Insights, Executive view, Opportunities, POCs, Activity |
+| **Team** (`brazil_se_insights.html`) | a region's team and its leadership | the 6 above plus Accounts (AEs), SE team, Data quality, Momentum and Audit |
 
-A edição individual está em **inglês, português e espanhol**; a do time, em português e inglês.
-As duas seguem o tema **claro ou escuro** do seu navegador.
+The individual edition is in **English, Portuguese and Spanish**; the team one in Portuguese and
+English. Both follow your browser's **light or dark** theme.
 
-**O que entra na sua carteira:** oportunidades abertas em que você está no Opportunity Team ou
-é Lead, 2º ou 3º SE de uma POC; as suas POCs; os seus eventos; e as vendas fechadas no ano
-fiscal em que você participou.
+**What counts as your book:** open opportunities where you are on the Opportunity Team or are
+Lead, 2nd or 3rd SE of a POC; your POCs; your events; and deals closed this fiscal year that you
+took part in.
 
 ---
 
-## Pré-requisitos
+## Prerequisites
 
-| Item | Para quê | Se faltar |
+| Item | What for | If missing |
 |---|---|---|
-| **Python 3.9+** | roda os scripts | o instalador resolve |
-| **Salesforce CLI** | consulta o Salesforce com o seu SSO | o instalador resolve |
-| **Acesso ao Salesforce** com SSO | os dados que você já enxerga | peça ao time |
-| **Kit interno** (zip do time) | o painel e o script de atualização | peça ao time de SE |
-| Edge ou Chrome | abrir em janela de aplicativo | opcional; sem ele abre no navegador padrão |
+| **Python 3.9+** | runs the scripts | the installer handles it |
+| **Salesforce CLI** | queries Salesforce with your SSO | the installer handles it |
+| **Salesforce access** with SSO | the data you already see | ask your team |
+| **Internal kit** (zip from the team) | the dashboard and the refresh script | ask the SE team |
+| Edge or Chrome | opens in an app window | optional; falls back to the default browser |
 
-O app "Salesforce CLI" precisa estar liberado para o seu perfil no Salesforce. Se o login for
-bloqueado, fale com o admin do Salesforce.
+The "Salesforce CLI" app must be allowed for your profile. If sign-in is blocked, talk to your
+Salesforce admin.
 
 ---
 
-## Instalação em 4 passos
+## Install in 4 steps
 
-### 1. Baixe este repositório
+### 1. Get this repository
 
 ```bash
 git clone https://github.com/andreyrafael85/sales-engineering-insights.git
 cd sales-engineering-insights
 ```
 
-Sem Git? Use **Code › Download ZIP** aqui no GitHub e descompacte numa pasta sua
-(por exemplo `Documentos\SEI`).
+No Git? Use **Code › Download ZIP** and unzip it into a folder of yours.
 
-### 2. Crie o seu `config.json`
-
-Copie o exemplo e preencha com a URL da sua organização no Salesforce e um apelido (alias):
+### 2. Create your `config.json`
 
 ```bash
 cp config.example.json config.json      # Windows: copy config.example.json config.json
@@ -87,135 +86,139 @@ cp config.example.json config.json      # Windows: copy config.example.json conf
 
 ```json
 {
-  "instanceUrl": "https://SUA-ORG.my.salesforce.com",
-  "alias": "minhaorg",
+  "instanceUrl": "https://YOUR-ORG.my.salesforce.com",
+  "alias": "myorg",
   "maxAgeHours": 12
 }
 ```
 
-Este arquivo **não** é versionado: ele fica só na sua máquina.
+This file is never committed: it stays on your machine.
 
-### 3. Rode o instalador do seu sistema
+### 3. Run the installer for your system
 
-| Sistema | Comando |
+| System | Command |
 |---|---|
-| **Windows** | dois cliques em `install_windows.bat` |
-| **macOS** | dois cliques em `install_macos.command` |
+| **Windows** | double-click `install_windows.bat` |
+| **macOS** | double-click `install_macos.command` |
 | **Linux** | `bash install_linux.sh` |
 
-O instalador confere o Python, instala o Salesforce CLI se precisar e abre o navegador para o
-login SSO. Em máquina sem interface gráfica, rode com `--device` para fazer login por código.
+It checks Python, installs the Salesforce CLI if needed and opens the browser for SSO sign-in.
+On a machine with no desktop, add `--device` to sign in with a code.
 
-### 4. Copie o kit interno para esta pasta
+### 4. Drop the internal kit into this folder
 
-Peça o zip ao time de SE e descompacte **nesta mesma pasta**, ao lado do `README.md`.
-Depois confirme:
+Ask the SE team for the zip and unzip it **here**, next to `README.md`. Then confirm:
 
 ```bash
 python verify.py          # Windows: py -3 verify.py
 ```
 
-A saída esperada termina em **"Tudo pronto"**. O `verify.py` só confere ferramentas e login:
-ele não executa nenhuma consulta.
+The expected output ends with **"Tudo pronto"**. `verify.py` only checks tools and sign-in: it
+runs no queries.
+
+> **Already have the internal kit?** It is self-contained and needs no `config.json`: open its
+> folder and run `SEI_Desktop.bat` (Windows), `SEI_Desktop.command` (macOS) or `SEI_Desktop.sh`
+> (Linux) straight away. The steps above are for installing from this repository.
 
 ---
 
-## Começo rápido no Windows
+## Desktop app
 
-Passo a passo, do zero até o painel aberto:
-
-1. **Baixe o repositório:** botão verde **Code › Download ZIP**. Clique com o botão direito no
-   arquivo baixado › **Extrair tudo** › escolha `Documentos\SEI`.
-2. **Crie o config:** abra a pasta, copie `config.example.json`, renomeie a cópia para
-   `config.json` e edite no Bloco de Notas com a URL da sua org e o alias.
-3. **Instale:** dois cliques em `install_windows.bat`.
-   - Se aparecer "O Windows protegeu o computador", clique em **Mais informações › Executar assim mesmo**.
-   - A janela instala o Python (se faltar), baixa o instalador do Salesforce CLI e abre o navegador para o login.
-   - **Feche a janela e abra outra** depois que o CLI instalar, para o comando `sf` entrar no PATH.
-4. **Coloque o kit interno:** descompacte o zip do time dentro de `Documentos\SEI`.
-5. **Confira:** dois cliques em `verify.py`, ou no Prompt de Comando, dentro da pasta:
-   `py -3 verify.py`.
-6. **Abra o painel:** dois cliques em **`SEI_Desktop.bat`**. Na primeira vez ele atualiza os
-   dados (1 a 2 minutos) e abre a janela do painel.
-7. **Crie o atalho:** botão direito em `SEI_Desktop.bat` › **Mostrar mais opções › Enviar para ›
-   Área de trabalho (criar atalho)**. A partir daí é um clique só.
-
----
-
-## Abrindo como app de desktop
-
-| Sistema | Como |
+| System | How |
 |---|---|
 | **Windows** | `SEI_Desktop.bat` |
 | **macOS** | `SEI_Desktop.command` |
 | **Linux** | `./SEI_Desktop.sh` |
 
-O painel abre em **janela própria**, sem abas nem barra de endereço, usando o Edge ou o Chrome
-em modo aplicativo com um perfil separado (não mexe no seu navegador do dia a dia). Antes de
-abrir, os dados são atualizados automaticamente se tiverem mais de 12 horas.
+The dashboard opens in **its own window**, without tabs or an address bar, using Edge or Chrome
+in app mode with a separate profile. Data older than 12 hours is refreshed before opening.
 
-| Opção | O que faz |
+**The "Refresh data" button works.** The app serves the dashboard from a small web server bound
+to `127.0.0.1`, reachable only with a token generated at start-up, so the button can run the
+refresh on this machine and reload the page when it finishes. Nothing is exposed to the network
+and nothing keeps running after you close the window.
+
+| Option | What it does |
 |---|---|
-| `--refresh` | atualiza antes de abrir |
-| `--no-refresh` | abre direto, com os dados atuais |
-| `--max-age 4` | considera velho a partir de 4 horas |
-| `--browser edge` | escolhe o navegador: `chrome`, `edge`, `chromium`, `default` |
+| `--refresh` | refresh before opening |
+| `--no-refresh` | open straight away |
+| `--max-age 4` | stale after 4 hours |
+| `--browser edge` | `chrome`, `edge`, `chromium` or `default` |
+| `--no-server` | open the file directly; the button then shows instructions instead |
 
-Opções a mais são repassadas ao script de atualização do kit, por exemplo `--workers 6`,
-`--check` ou `--login`. Funciona com as duas edições do painel: ele detecta qual está na pasta.
+Extra options are forwarded to the kit's refresh script, for example `--workers 6`, `--check`
+or `--login`. It detects which edition is in the folder.
 
-Detalhes e atalhos na área de trabalho: [DESKTOP_APP.md](DESKTOP_APP.md).
-
----
-
-## Atualizando
-
-- **Kit interno** (painel e regras): peça a versão nova ao time e descompacte por cima.
-  O histórico e os dados locais são preservados.
-- **Este repositório:** `git pull`, ou baixe o ZIP de novo e substitua os arquivos.
+More in [DESKTOP_APP.md](DESKTOP_APP.md).
 
 ---
 
-## Problemas comuns
+## Put it on your desktop
 
-| Mensagem | O que fazer |
+Assuming Python and the Salesforce CLI are already installed:
+
+| System | How | Result |
+|---|---|---|
+| **Windows** | double-click `create_desktop_shortcut_windows.bat` | a shortcut named after the edition on your Desktop |
+| **macOS** | double-click `create_desktop_app_macos.command` | a real `.app` in `~/Applications`, ready for Launchpad and the Dock |
+| **Linux** | see [DESKTOP_APP.md](DESKTOP_APP.md) | a `.desktop` entry in the menu |
+
+From then on, one click opens the app, and the **Refresh data** button inside it updates the
+data without touching the terminal.
+
+---
+
+## Updating
+
+- **Internal kit** (dashboard and rules): ask the team for the new version and unzip over it.
+  History and local data are kept.
+- **This repository:** `git pull`, or download the ZIP again and replace the files.
+
+---
+
+## Troubleshooting
+
+| Message | What to do |
 |---|---|
-| `Crie o config.json…` | passo 2 da instalação |
-| `Salesforce CLI ("sf") não encontrado` | rode o instalador e **abra um terminal novo** |
-| Bloqueio do app "Salesforce CLI" no login | peça ao admin do Salesforce para liberar o app para o seu perfil |
-| `Painel não encontrado` | o kit interno ainda não está na pasta (passo 4) |
-| `acesso ao Salesforce incompleto` | o script gera um relatório na pasta; envie ao admin do Salesforce |
-| Abriu numa aba, não em janela | instale o Edge ou o Chrome, ou use `--browser default` |
-| `python` não é reconhecido (Windows) | reinstale o Python marcando **Add Python to PATH**, ou use `py -3` |
-| Fonte do painel parece diferente | a fonte da marca vem da internet; sem acesso, o painel usa a fonte do sistema |
+| `Crie o config.json…` | step 2 above |
+| `Salesforce CLI ("sf") not found` | run the installer and **open a new terminal** |
+| "Salesforce CLI" app blocked at sign-in | ask your Salesforce admin to allow it for your profile |
+| `Dashboard not found` | the internal kit is not in the folder yet (step 4) |
+| Incomplete Salesforce access | the script writes a report in the folder; send it to your admin |
+| Opened in a tab, not a window | install Edge or Chrome, or use `--browser default` |
+| `python` is not recognized (Windows) | reinstall Python ticking **Add Python to PATH**, or use `py -3` |
+| The dashboard font looks different | the brand font loads from the internet; offline it falls back to the system font |
 
-Mais detalhes em [INSTALL.md](INSTALL.md).
-
----
-
-## Privacidade
-
-O painel contém os dados que **o seu** acesso ao Salesforce permite ver, e o cabeçalho mostra o
-seu nome como autor da atualização. Estes scripts não gravam nenhum token: a sessão fica no
-armazenamento do próprio Salesforce CLI, na sua máquina.
-
-Compartilhe o HTML gerado apenas com quem pode ver essas informações e **nunca** envie as
-pastas de dados brutos (`sei_raw/`, `bsei_raw/`) nem publique o painel em lugar algum.
+More in [INSTALL.md](INSTALL.md). Step-by-step Windows test: [WINDOWS_TEST.pt-BR.md](WINDOWS_TEST.pt-BR.md).
 
 ---
 
-## Arquivos deste repositório
+## Privacy
 
-| Arquivo | Para quê |
+The dashboard holds the data **your** Salesforce access allows you to see, and its header shows
+your name as the person who refreshed it. These scripts store no token: the session lives in the
+Salesforce CLI's own storage on your machine.
+
+Share the generated HTML only with people allowed to see that information, and **never** share
+the raw data folders (`sei_raw/`, `bsei_raw/`) or publish the dashboard anywhere.
+
+---
+
+## Files in this repository
+
+| File | What for |
 |---|---|
-| `install_windows.bat` + `install_windows.ps1` | instalação no Windows |
-| `install_macos.command` | instalação no macOS |
-| `install_linux.sh` | instalação no Linux (sem sudo) |
-| `verify.py` | confere Python, Salesforce CLI, login e presença do kit |
-| `sei_desktop.py` | abre o painel em janela de aplicativo e atualiza quando preciso |
-| `SEI_Desktop.bat` / `.command` / `.sh` | atalhos do app por sistema |
-| `config.example.json` | modelo do `config.json` (que não é versionado) |
-| `INSTALL.md`, `DESKTOP_APP.md` | passo a passo detalhado |
-| `SECURITY.md`, `NOTICE.md` | o que nunca entra aqui e as regras de uso |
+| `install_windows.bat` + `install_windows.ps1` | Windows setup |
+| `install_macos.command` | macOS setup |
+| `install_linux.sh` | Linux setup (no sudo) |
+| `verify.py` | checks Python, Salesforce CLI, sign-in and the kit |
+| `sei_desktop.py` | serves the dashboard locally, opens the app window, runs the refresh |
+| `SEI_Desktop.bat` / `.command` / `.sh` | app launchers per system |
+| `create_desktop_shortcut_windows.bat` + `.ps1` | Desktop shortcut on Windows |
+| `create_desktop_app_macos.command` | `.app` bundle on macOS |
+| `config.example.json` | template for `config.json` (never committed) |
+| `INSTALL.md`, `DESKTOP_APP.md` | detailed guides |
+| `README.pt-BR.md`, `WINDOWS_TEST.pt-BR.md` | Portuguese versions |
+| `SECURITY.md`, `NOTICE.md` | what never belongs here, and usage rules |
 
-Ferramenta interna de apoio ao time de Sales Engineering.
+Internal tool supporting the Sales Engineering team.
