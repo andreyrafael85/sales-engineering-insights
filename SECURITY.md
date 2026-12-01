@@ -26,6 +26,17 @@ acesso aparece na lista.
 O kit com as consultas e as regras é distribuído **por canais internos da empresa**
 (Teams, SharePoint ou o canal do time), nunca por aqui.
 
+## O que os scripts fazem, em concreto
+
+| Pergunta | Resposta |
+|---|---|
+| Gravam algum token? | Não. Nenhum script lê, copia ou grava credenciais. |
+| Quem guarda a sessão? | O próprio Salesforce CLI, no armazenamento dele, na sua máquina. |
+| O `verify.py` consulta dados? | Não. Roda `sf --version` e `sf org display`, e usa só o `username` da resposta. |
+| O app abre porta na rede? | Não. O servidor local escuta em `127.0.0.1` numa porta aleatória, com um token gerado a cada início. Nada é exposto para fora da máquina. |
+| O que é baixado da internet? | Apenas o instalador oficial do Salesforce CLI (`developer.salesforce.com`) e, se faltar, a página do Python (`python.org`). |
+| O domínio da organização aparece aqui? | Não. Fica no `config.json`, que não é versionado. |
+
 ## Credenciais
 
 O login é feito pelo Salesforce CLI, com o SSO de cada pessoa. A sessão fica no

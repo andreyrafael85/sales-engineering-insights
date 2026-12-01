@@ -22,7 +22,7 @@ cat > "$APPDIR/Contents/Info.plist" << PLIST
 <plist version="1.0"><dict>
   <key>CFBundleName</key><string>$NAME</string>
   <key>CFBundleDisplayName</key><string>$NAME</string>
-  <key>CFBundleIdentifier</key><string>com.dynatrace.se.insights.local</string>
+  <key>CFBundleIdentifier</key><string>local.sales-engineering-insights</string>
   <key>CFBundleVersion</key><string>1.1.5</string>
   <key>CFBundleShortVersionString</key><string>1.1.5</string>
   <key>CFBundlePackageType</key><string>APPL</string>
