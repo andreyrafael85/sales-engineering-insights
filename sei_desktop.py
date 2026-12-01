@@ -31,7 +31,7 @@ except Exception:
 VERSION = '1.1.5'
 HERE = os.path.dirname(os.path.abspath(__file__))
 WIN, MAC = sys.platform.startswith('win'), sys.platform == 'darwin'
-NOWIN = {'creationflags': 0x08000000} if WIN else {}   # CREATE_NO_WINDOW: filhos sem console
+NOWIN = {'creationflags': 0x08000000} if WIN else {}   # CREATE_NO_WINDOW: no console for children
 
 KITS = [
     ('se_insights.html', 'SEI_Lite_version.py', 'Sales Engineering Insights'),
@@ -60,10 +60,10 @@ INJECT = """
     d=document.createElement('div');d.id='seiRefreshBox';
     d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(10,8,14,.72);backdrop-filter:blur(2px)';
     d.innerHTML='<div style="background:var(--surface,#fff);color:var(--ink,#1A1A1A);border-radius:12px;padding:22px 24px;min-width:360px;max-width:560px;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:inherit">'
-      +'<div style="font-size:16px;font-weight:600;margin-bottom:6px" id="seiRTitle">Atualizando dados do Salesforce…</div>'
-      +'<div style="font-size:13px;color:var(--muted,#5F5A6E);line-height:1.5" id="seiRMsg">Isso leva cerca de um minuto. A página recarrega sozinha ao terminar.</div>'
+      +'<div style="font-size:16px;font-weight:600;margin-bottom:6px" id="seiRTitle">Refreshing Salesforce data…</div>'
+      +'<div style="font-size:13px;color:var(--muted,#5F5A6E);line-height:1.5" id="seiRMsg">This takes about a minute. The page reloads on its own when it finishes.</div>'
       +'<pre id="seiRLog" style="margin:12px 0 0;padding:10px 12px;background:var(--surface2,#F8F7FB);border-radius:9px;font-size:11.5px;line-height:1.45;max-height:190px;overflow:auto;white-space:pre-wrap"></pre>'
-      +'<div style="margin-top:14px;text-align:right"><button type="button" id="seiRClose" style="display:none;font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line,#E6E3ED);background:var(--surface,#fff);color:var(--ink,#1A1A1A);border-radius:6px;padding:8px 14px;cursor:pointer">Fechar</button></div></div>';
+      +'<div style="margin-top:14px;text-align:right"><button type="button" id="seiRClose" style="display:none;font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line,#E6E3ED);background:var(--surface,#fff);color:var(--ink,#1A1A1A);border-radius:6px;padding:8px 14px;cursor:pointer">Close</button></div></div>';
     document.body.appendChild(d);
     d.querySelector('#seiRClose').onclick=function(){d.remove()};
     return d;}
@@ -72,22 +72,31 @@ INJECT = """
       var log=document.getElementById('seiRLog');if(log&&s.log)log.textContent=s.log.join('\\n'),log.scrollTop=log.scrollHeight;
       if(s.running){setTimeout(poll,1200);return}
       var t=document.getElementById('seiRTitle'),m=document.getElementById('seiRMsg'),c=document.getElementById('seiRClose');
-      if(s.ok){if(t)t.textContent='Dados atualizados';if(m)m.textContent='Recarregando a página…';setTimeout(function(){location.reload()},900);}
-      else{if(t)t.textContent='A atualização não foi concluída';if(m)m.textContent=s.error||'Veja a saída abaixo. Os dados anteriores foram mantidos.';if(c)c.style.display='';}
+      if(s.ok){if(t)t.textContent='Data refreshed';if(m)m.textContent='Reloading the page…';setTimeout(function(){location.reload()},900);}
+      else{if(t)t.textContent='The refresh did not finish';if(m)m.textContent=s.error||'See the output below. The previous data was kept.';if(c)c.style.display='';}
     }).catch(function(){setTimeout(poll,2000)});
   }
   function start(){
     box();
     fetch('/api/refresh?k='+encodeURIComponent(K),{method:'POST'}).then(function(){setTimeout(poll,600)})
-      .catch(function(){var m=document.getElementById('seiRMsg');if(m)m.textContent='Não foi possível falar com o aplicativo local.';});
+      .catch(function(){var m=document.getElementById('seiRMsg');if(m)m.textContent='Could not reach the local app.';});
   }
   function bind(){
     var b=document.getElementById('rbtn');
     if(!b){setTimeout(bind,400);return}
     var c=b.cloneNode(true);c.id='rbtn';b.parentNode.replaceChild(c,b);
     c.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();start()},true);
-    c.title='Atualiza os dados nesta máquina';
+    c.title='Refreshes the data on this machine';
   }
+  var watching=false;
+  function watch(){
+    fetch('/api/status?k='+encodeURIComponent(K)).then(function(r){return r.json()}).then(function(s){
+      if(s.running&&!watching&&!document.getElementById('seiRefreshBox')){watching=true;box();
+        var t=document.getElementById('seiRTitle');if(t)t.textContent='Automatic refresh running…';poll();}
+      if(!s.running)watching=false;
+    }).catch(function(){});
+  }
+  setInterval(watch,45000);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
 })();
 </script>
@@ -107,7 +116,8 @@ def find_kit():
         if os.path.exists(p):
             s = os.path.join(HERE, script)
             return p, (s if os.path.exists(s) else None), title
-    fail('Dashboard (se_insights.html) not found in this folder. Keep this file next to it.')
+    fail('Dashboard not found in this folder. Keep this file next to se_insights.html '
+         'or brazil_se_insights.html.')
 
 
 def find_browser(choice):
@@ -282,6 +292,8 @@ def main():
     ap.add_argument('--max-age', type=float, default=12)
     ap.add_argument('--browser', default='auto', choices=['auto', 'chrome', 'edge', 'chromium', 'default'])
     ap.add_argument('--no-server', action='store_true', help='open the file directly, without the local server')
+    ap.add_argument('--every', type=float, default=0, metavar='H',
+                    help='while the app is open, refresh every H hours (0 = off)')
     a, extra = ap.parse_known_args()
 
     print(f'Sales Engineering Insights · desktop app v{VERSION} ({platform.system()})\n')
@@ -312,6 +324,16 @@ def main():
         open_window('file://' + os.path.abspath(page).replace('\\', '/'), find_browser(a.browser), title)
         return
 
+    if a.every > 0:
+        def loop():
+            while True:
+                time.sleep(max(0.1, a.every) * 3600)
+                if not job.running:
+                    info(f'Scheduled refresh ({a.every:g}h).')
+                    job.start()
+        threading.Thread(target=loop, daemon=True).start()
+        ok(f'Automatic refresh every {a.every:g} hour(s) while this window is open.')
+
     url = f'http://127.0.0.1:{port}/?k={token}'
     ok(f'Local server on 127.0.0.1:{port} (this machine only).')
     info('The "Refresh data" button in the dashboard now refreshes for real.')
@@ -326,8 +348,8 @@ def main():
 
     open_window(url, find_browser(a.browser), title)
     print('\nKeep this window open while you use the app. Press Ctrl+C to close it.\n')
-    # O navegador costuma devolver o processo na hora (a janela fica numa instância já aberta),
-    # então o servidor segue de pé enquanto a página usá-lo; encerra após 2h sem nenhuma chamada.
+    # Browsers usually return the process immediately (the window lands in an instance that is
+    # already running), so the server stays up while the page uses it and closes after 2h idle.
     try:
         while True:
             time.sleep(5)

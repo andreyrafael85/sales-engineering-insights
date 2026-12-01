@@ -1,6 +1,6 @@
-# Sales Engineering Insights - cria o atalho do app na Area de Trabalho (Windows)
-# Uso: botao direito neste arquivo > Executar com o PowerShell
-#   ou: powershell -ExecutionPolicy Bypass -File criar_atalho_windows.ps1
+# Sales Engineering Insights - creates the desktop shortcut for the app (Windows)
+# Usage: right-click this file > Run with PowerShell
+#    or: powershell -ExecutionPolicy Bypass -File create_desktop_shortcut_windows.ps1
 $ErrorActionPreference = 'Continue'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $py   = $null
@@ -12,12 +12,12 @@ if (-not $py) {
   $launcher = (Get-Command py -ErrorAction SilentlyContinue).Source
   if ($launcher) { $py = $launcher }
 }
-if (-not $py) { Write-Host '  ERRO Python nao encontrado no PATH. Instale o Python 3 e rode de novo.' -ForegroundColor Red; Read-Host 'Enter para sair'; exit 1 }
+if (-not $py) { Write-Host '  ERROR Python not found on PATH. Install Python 3 and run this again.' -ForegroundColor Red; Read-Host 'Press Enter to close'; exit 1 }
 
 $script = Join-Path $here 'sei_desktop.py'
-if (-not (Test-Path $script)) { Write-Host '  ERRO sei_desktop.py nao esta nesta pasta.' -ForegroundColor Red; Read-Host 'Enter para sair'; exit 1 }
+if (-not (Test-Path $script)) { Write-Host '  ERROR sei_desktop.py is not in this folder.' -ForegroundColor Red; Read-Host 'Press Enter to close'; exit 1 }
 
-# nome conforme a edicao presente na pasta
+# name taken from the edition found in this folder
 $name = 'Sales Engineering Insights'
 $desktop = [Environment]::GetFolderPath('Desktop')
 $lnkPath = Join-Path $desktop ($name + '.lnk')
@@ -27,17 +27,17 @@ $lnk = $ws.CreateShortcut($lnkPath)
 $lnk.TargetPath = $py
 if ($py -like '*\py.exe') { $lnk.Arguments = '-3 "' + $script + '"' } else { $lnk.Arguments = '"' + $script + '"' }
 $lnk.WorkingDirectory = $here
-$lnk.Description = 'Abre o painel em janela propria e atualiza os dados'
+$lnk.Description = 'Opens the dashboard in its own window and refreshes the data'
 $ico = Join-Path $here 'icon.ico'
 if (Test-Path $ico) { $lnk.IconLocation = $ico }
 $lnk.Save()
 
 Write-Host ''
-Write-Host ("  OK  Atalho criado: " + $lnkPath) -ForegroundColor Green
+Write-Host ("  OK  Shortcut created: " + $lnkPath) -ForegroundColor Green
 if ($py -like '*pythonw*') {
-  Write-Host '      Abre sem janela de console. Para ver o progresso da atualizacao, use o SEI_Desktop.bat.'
+  Write-Host '      Opens with no console window. To watch the refresh progress, use SEI_Desktop.bat.'
 } else {
-  Write-Host '      Uma janela de console aparece junto; é nela que o progresso da atualizacao e mostrado.'
+  Write-Host '      A console window opens alongside; that is where the refresh progress is shown.'
 }
 Write-Host ''
-Read-Host 'Enter para sair'
+Read-Host 'Press Enter to close'

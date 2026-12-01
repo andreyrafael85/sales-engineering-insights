@@ -1,4 +1,4 @@
 @echo off
-REM Cria o atalho do app na Area de Trabalho (Windows)
+REM Creates the desktop shortcut for the app (Windows)
 cd /d "%~dp0"
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0create_desktop_shortcut_windows.ps1"
