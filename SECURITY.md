@@ -24,7 +24,9 @@ acesso aparece na lista.
 ## Onde fica a parte interna
 
 O kit com as consultas e as regras é distribuído **por canais internos da empresa**
-(Teams, SharePoint ou o canal do time), nunca por aqui.
+(Teams, SharePoint ou o canal do time), nunca por aqui. A skill do Claude (`sei-report`) segue a
+mesma regra e vive na biblioteca interna de ativos de campo, porque embute as consultas SOQL, os
+nomes de campo e as regras de negócio.
 
 ## O que os scripts fazem, em concreto
 

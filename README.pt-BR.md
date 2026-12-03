@@ -195,6 +195,26 @@ Detalhes e atalhos na área de trabalho: [DESKTOP_APP.md](DESKTOP_APP.md).
 
 ---
 
+## Prefere não instalar nada?
+
+Existe também uma **skill do Claude** que gera o mesmo painel dentro de uma conversa, lendo o
+Salesforce pelo seu próprio conector. Sem Python, sem Salesforce CLI, sem nada na sua máquina:
+você pede e o Claude devolve o HTML.
+
+Ela fica na biblioteca interna de ativos de campo, e não aqui, porque carrega as consultas e as
+regras de negócio. Peça o `sei-report.skill` ao time de SE, clique em **Save skill** e diga
+*"Gere meu relatório SEI"* em qualquer conversa.
+
+| | Skill do Claude | Kit local (este repositório) |
+|---|---|---|
+| Instalação | um clique | ~10 minutos, uma vez |
+| Velocidade | alguns minutos | cerca de 1 minuto |
+| Consome uso do Claude | sim | não |
+| Funciona offline | não | sim, com os últimos dados |
+| Ícone no desktop e botão de atualizar | não | sim |
+
+---
+
 ## Atualizando
 
 - **Kit interno** (painel e regras): peça a versão nova ao time e descompacte por cima.

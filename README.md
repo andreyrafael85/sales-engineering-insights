@@ -172,6 +172,26 @@ data without touching the terminal.
 
 ---
 
+## Prefer not to install anything?
+
+There is also a **Claude skill** that builds the same dashboard inside a conversation, reading
+Salesforce through your own connector. No Python, no Salesforce CLI, nothing on your machine:
+you ask, Claude returns the HTML.
+
+It lives in the internal field asset library, not here, because it carries the queries and the
+business rules. Ask the SE team for `sei-report.skill`, click **Save skill**, then say
+*"Generate my SEI report"* in any chat.
+
+| | Claude skill | Local kit (this repo) |
+|---|---|---|
+| Setup | one click | ~10 minutes, once |
+| Speed | a few minutes | about 1 minute |
+| Uses Claude usage | yes | no |
+| Works offline | no | yes, with the last data |
+| Desktop icon and live refresh button | no | yes |
+
+---
+
 ## Updating
 
 - **Internal kit** (dashboard and rules): ask the team for the new version and unzip over it.
